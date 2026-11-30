@@ -8,9 +8,8 @@ import CreativeArchiveSection from "@/components/CreativeArchiveSection";
 import PitchDecksSection from "@/components/PitchDecksSection";
 
 export const metadata: Metadata = {
-  title: "Work & Case Studies — Creative Agency India",
-  description:
-    "Explore commercial advertising campaigns, brand identity systems, AI ad film productions, and bespoke technology case studies developed by AFTER THAT across India.",
+  title: "Work & Commercial Film Archive | AFTER THAT ENTERTAINMENT LLP",
+  description: "Explore commercial TVCs, AI video ads, brand identities, and digital campaigns crafted by AFTER THAT for Milma, AU Small Finance Bank, Keralife, Turbolux Paints, Kakapo, and HappEats.",
   keywords: [
     "Creative agency portfolio India",
     "Advertising case studies India",
@@ -20,19 +19,18 @@ export const metadata: Metadata = {
     "AFTER THAT ENTERTAINMENT",
   ],
   alternates: {
-    canonical: "https://www.afterthat.in/work",
+    canonical: "https://afterthat.in/work",
   },
   openGraph: {
-    title: "Work & Case Studies | AFTER THAT Creative Agency India",
-    description:
-      "Explore commercial advertising campaigns, brand identity systems, AI ad film productions, and bespoke technology case studies developed by AFTER THAT across India.",
-    url: "https://www.afterthat.in/work",
+    title: "Work & Commercial Film Archive | AFTER THAT ENTERTAINMENT LLP",
+    description: "Explore commercial TVCs, AI video ads, brand identities, and digital campaigns crafted by AFTER THAT for Milma, AU Small Finance Bank, Keralife, Turbolux Paints, Kakapo, and HappEats.",
+    url: "https://afterthat.in/work",
     siteName: "AFTER THAT ENTERTAINMENT",
     locale: "en_IN",
     type: "website",
     images: [
       {
-        url: "/portfolio/branding/dizzire/cover.webp",
+        url: "/og-image.png",
         width: 1200,
         height: 630,
         alt: "AFTER THAT ENTERTAINMENT — Master Creative Archive",
@@ -41,10 +39,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Work & Case Studies | AFTER THAT Creative Agency India",
-    description:
-      "Commercial advertising campaigns, brand identity systems, and bespoke digital experiences by AFTER THAT.",
-    images: ["/portfolio/branding/dizzire/cover.webp"],
+    title: "Work & Commercial Film Archive | AFTER THAT ENTERTAINMENT LLP",
+    description: "Explore commercial TVCs, AI video ads, brand identities, and digital campaigns crafted by AFTER THAT.",
+    images: ["/og-image.png"],
   },
 };
 
@@ -57,13 +54,13 @@ export default function WorkHubPage() {
         "@type": "ListItem",
         position: 1,
         name: "Home",
-        item: "https://www.afterthat.in",
+        item: "https://afterthat.in",
       },
       {
         "@type": "ListItem",
         position: 2,
         name: "Work",
-        item: "https://www.afterthat.in/work",
+        item: "https://afterthat.in/work",
       },
     ],
   };
@@ -71,15 +68,15 @@ export default function WorkHubPage() {
   const collectionJsonLd = {
     "@context": "https://schema.org",
     "@type": "CollectionPage",
-    "@id": "https://www.afterthat.in/work#collection",
+    "@id": "https://afterthat.in/work#collection",
     name: "AFTER THAT Creative Archive & Portfolio",
     description:
       "Comprehensive repository of commercial advertising films, brand design systems, and digital engineering case studies.",
-    url: "https://www.afterthat.in/work",
+    url: "https://afterthat.in/work",
     publisher: {
       "@type": "AdvertisingAgency",
       name: "AFTER THAT ENTERTAINMENT LLP",
-      url: "https://www.afterthat.in",
+      url: "https://afterthat.in",
     },
   };
 

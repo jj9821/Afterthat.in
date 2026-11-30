@@ -14,7 +14,6 @@ import {
 import { sound } from "@/utils/sound";
 import { COMPANY_INFO } from "@/data/company";
 import { useScrollLock } from "@/utils/scrollLock";
-import MagneticButton from "@/components/motion/MagneticButton";
 import TiltCard from "@/components/motion/TiltCard";
 import ScrambleText from "@/components/motion/ScrambleText";
 
@@ -201,6 +200,9 @@ export default function Hero({ onOpenProject: _onOpenProject, onOpenShowreel }: 
           loop
           muted
           playsInline
+          preload="metadata"
+          width={1920}
+          height={1080}
           poster={activeFeed.poster}
           className="w-full h-full object-cover opacity-45 mix-blend-screen scale-105 filter brightness-95 contrast-125 transition-opacity duration-700"
         >
@@ -343,7 +345,7 @@ export default function Hero({ onOpenProject: _onOpenProject, onOpenShowreel }: 
             {/* Giant Architectural Word Stack: Unified Semantic H1 */}
             <h1
               className="space-y-1 block"
-              aria-label="Ideas. Strategy. Creativity. Execution. Beyond."
+              aria-label="IDEAS. PEOPLE. BRANDS. BEYOND."
             >
               <div className="overflow-hidden">
                 <div className="font-anton text-6xl sm:text-8xl md:text-[9.5vw] lg:text-[8vw] leading-[0.85] tracking-tighter uppercase select-none flex flex-wrap gap-x-6 md:gap-x-10 text-white drop-shadow-[0_10px_30px_rgba(0,0,0,0.8)]">
@@ -432,6 +434,9 @@ export default function Hero({ onOpenProject: _onOpenProject, onOpenShowreel }: 
                   loop
                   muted
                   playsInline
+                  preload="metadata"
+                  width={1280}
+                  height={720}
                   poster={activeFeed.poster}
                   className="w-full h-full object-cover group-hover:scale-108 transition-transform duration-700 opacity-85 group-hover:opacity-100"
                 >
@@ -471,9 +476,13 @@ export default function Hero({ onOpenProject: _onOpenProject, onOpenShowreel }: 
 
             {/* Quick Action CTAs with Magnetic Physics */}
             <div className="flex flex-col sm:flex-row gap-3">
-              <MagneticButton
-                strength={0.3}
-                onClick={() => scrollTo("#contact")}
+              <a
+                href="#contact"
+                onClick={(event) => {
+                  event.preventDefault();
+                  sound.playClick();
+                  scrollTo("#contact");
+                }}
                 onMouseEnter={() => sound.playHover()}
                 className="flex-1"
               >
@@ -481,11 +490,11 @@ export default function Hero({ onOpenProject: _onOpenProject, onOpenShowreel }: 
                   <span>START A PROJECT</span>
                   <ArrowRight className="w-4 h-4 group-hover:translate-x-1.5 transition-transform" />
                 </div>
-              </MagneticButton>
+              </a>
 
-              <MagneticButton
-                strength={0.3}
-                onClick={() => scrollTo("#work")}
+              <a
+                href="/work"
+                onClick={() => sound.playClick()}
                 onMouseEnter={() => sound.playHover()}
                 className="flex-1"
               >
@@ -493,7 +502,7 @@ export default function Hero({ onOpenProject: _onOpenProject, onOpenShowreel }: 
                   <span>EXPLORE OUR WORK</span>
                   <ArrowDownRight className="w-3.5 h-3.5" />
                 </div>
-              </MagneticButton>
+              </a>
             </div>
           </div>
         </div>
@@ -602,6 +611,10 @@ export default function Hero({ onOpenProject: _onOpenProject, onOpenShowreel }: 
                 autoPlay
                 controls
                 playsInline
+                muted
+                preload="metadata"
+                width={1920}
+                height={1080}
                 className="w-full h-full object-cover"
                 poster={activeFeed.poster}
               >

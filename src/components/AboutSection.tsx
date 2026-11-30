@@ -197,7 +197,7 @@ export default function AboutSection() {
         </div>
 
         {/* Dedicated: Leadership & Cinema Pedigree Section */}
-        <div className="pt-12 md:pt-14 border-t border-white/10 space-y-6">
+        <div id="leadership" className="pt-12 md:pt-14 border-t border-white/10 space-y-6">
           {/* Clean Two-Sided Section Header */}
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-white/10 pb-5">
             <div className="space-y-1.5">
@@ -348,9 +348,9 @@ export default function AboutSection() {
                         </span>
                         <ExternalLink className="w-3.5 h-3.5 text-white/70 group-hover:text-[#F20D18] transition-colors shrink-0" aria-hidden="true" />
                       </div>
-                      <h5 className="font-anton text-lg sm:text-[21px] text-white uppercase tracking-tight leading-[1.12] group-hover:text-[#F20D18] transition-colors">
+                      <h4 className="font-anton text-lg sm:text-[21px] text-white uppercase tracking-tight leading-[1.12] group-hover:text-[#F20D18] transition-colors">
                         &ldquo;Struggle and Success – On My Terms – Anand Bhairavv&rdquo;
-                      </h5>
+                      </h4>
                       <p className="font-space text-xs text-[#C2C2C2] leading-relaxed line-clamp-2">
                         Profile tracing Anand Bhairavv&apos;s transition from engineering into cinema acting and founding AFTER THAT ENTERTAINMENT LLP.
                       </p>
@@ -394,9 +394,9 @@ export default function AboutSection() {
                         </span>
                         <ExternalLink className="w-3.5 h-3.5 text-white/70 group-hover:text-[#F20D18] transition-colors shrink-0" aria-hidden="true" />
                       </div>
-                      <h5 className="font-anton text-lg sm:text-[21px] text-white uppercase tracking-tight leading-[1.12] group-hover:text-[#F20D18] transition-colors">
+                      <h4 className="font-anton text-lg sm:text-[21px] text-white uppercase tracking-tight leading-[1.12] group-hover:text-[#F20D18] transition-colors">
                         &ldquo;A Journey of Innovation and Excellence: After That Entertainment&rdquo;
-                      </h5>
+                      </h4>
                       <p className="font-space text-xs text-[#C2C2C2] leading-relaxed line-clamp-2">
                         National business feature on AFTER THAT&apos;s integrated model across commercial cinema, brand systems, and AI workflows.
                       </p>

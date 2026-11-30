@@ -3,7 +3,7 @@ import { PROJECTS } from "@/data/projects";
 import { SEO_SERVICE_SLUGS } from "@/data/seo-services";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = "https://www.afterthat.in";
+  const baseUrl = "https://afterthat.in";
   const lastModified = new Date();
 
   // Core Indexable Pages
@@ -24,7 +24,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       url: `${baseUrl}/work`,
       lastModified,
       changeFrequency: "weekly",
-      priority: 0.95,
+      priority: 0.85,
     },
     {
       url: `${baseUrl}/work/ai-ad-films`,

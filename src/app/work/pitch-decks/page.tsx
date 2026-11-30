@@ -16,13 +16,13 @@ export const metadata: Metadata = {
     "AFTER THAT ENTERTAINMENT",
   ],
   alternates: {
-    canonical: "https://www.afterthat.in/work/pitch-decks",
+    canonical: "https://afterthat.in/work/pitch-decks",
   },
   openGraph: {
     title: "Investor Pitch Decks & Corporate Presentations | AFTER THAT",
     description:
       "Strategic brand presentations, investor fundraising decks, and commercial proposals developed by AFTER THAT for high-growth enterprises.",
-    url: "https://www.afterthat.in/work/pitch-decks",
+    url: "https://afterthat.in/work/pitch-decks",
     siteName: "AFTER THAT ENTERTAINMENT",
     locale: "en_IN",
     type: "website",
@@ -38,19 +38,19 @@ export default function PitchDecksPage() {
         "@type": "ListItem",
         position: 1,
         name: "Home",
-        item: "https://www.afterthat.in",
+        item: "https://afterthat.in",
       },
       {
         "@type": "ListItem",
         position: 2,
         name: "Work",
-        item: "https://www.afterthat.in/work",
+        item: "https://afterthat.in/work",
       },
       {
         "@type": "ListItem",
         position: 3,
         name: "Pitch Decks",
-        item: "https://www.afterthat.in/work/pitch-decks",
+        item: "https://afterthat.in/work/pitch-decks",
       },
     ],
   };

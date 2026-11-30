@@ -7,7 +7,7 @@ export default function robots(): MetadataRoute.Robots {
       allow: "/",
       disallow: ["/api/"],
     },
-    sitemap: "https://www.afterthat.in/sitemap.xml",
-    host: "https://www.afterthat.in",
+    sitemap: "https://afterthat.in/sitemap.xml",
+    host: "https://afterthat.in",
   };
 }

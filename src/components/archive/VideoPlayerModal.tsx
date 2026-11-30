@@ -193,6 +193,9 @@ export default function VideoPlayerModal({ video, onClose }: VideoPlayerModalPro
           poster={video.thumbnailUrl}
           autoPlay
           playsInline
+          preload="metadata"
+          width={1920}
+          height={1080}
           onTimeUpdate={() => {
             if (videoRef.current) setCurrentTime(videoRef.current.currentTime);
           }}

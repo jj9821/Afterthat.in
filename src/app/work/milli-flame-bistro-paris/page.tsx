@@ -14,13 +14,13 @@ export const metadata: Metadata = {
     "AFTER THAT ENTERTAINMENT",
   ],
   alternates: {
-    canonical: "https://www.afterthat.in/work/milli-flame-bistro-paris",
+    canonical: "https://afterthat.in/work/milli-flame-bistro-paris",
   },
   openGraph: {
     title: "MILLI FLAME: A Flame of Character. A World of Flavour. | AFTER THAT",
     description:
       "A distinctive restaurant identity built around a circular flame emblem, contemporary typography and a vibrant visual system for Parisian dining.",
-    url: "https://www.afterthat.in/work/milli-flame-bistro-paris",
+    url: "https://afterthat.in/work/milli-flame-bistro-paris",
     siteName: "AFTER THAT ENTERTAINMENT",
     images: [
       {
@@ -45,16 +45,16 @@ export default function MilliFlamePage() {
   const creativeWorkJsonLd = {
     "@context": "https://schema.org",
     "@type": "CreativeWork",
-    "@id": "https://www.afterthat.in/work/milli-flame-bistro-paris#work",
+    "@id": "https://afterthat.in/work/milli-flame-bistro-paris#work",
     headline: "MILLI FLAME — Parisian Dining & Café",
     name: "Milli Flame",
     description:
       "A distinctive restaurant identity built around a circular flame emblem, contemporary typography and a vibrant visual system.",
-    image: "https://www.afterthat.in/portfolio/milli-flame/hero/restaurant-interior-booth.webp",
+    image: "https://afterthat.in/portfolio/milli-flame/hero/restaurant-interior-booth.webp",
     creator: {
       "@type": "AdvertisingAgency",
       name: "AFTER THAT ENTERTAINMENT LLP",
-      url: "https://www.afterthat.in",
+      url: "https://afterthat.in",
     },
     locationCreated: {
       "@type": "Place",
@@ -72,19 +72,19 @@ export default function MilliFlamePage() {
         "@type": "ListItem",
         position: 1,
         name: "Home",
-        item: "https://www.afterthat.in",
+        item: "https://afterthat.in",
       },
       {
         "@type": "ListItem",
         position: 2,
         name: "Work",
-        item: "https://www.afterthat.in/work",
+        item: "https://afterthat.in/work",
       },
       {
         "@type": "ListItem",
         position: 3,
         name: "Milli Flame Bistro",
-        item: "https://www.afterthat.in/work/milli-flame-bistro-paris",
+        item: "https://afterthat.in/work/milli-flame-bistro-paris",
       },
     ],
   };

@@ -53,13 +53,13 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://www.afterthat.in"),
+  metadataBase: new URL("https://afterthat.in"),
   title: {
-    default: "AFTER THAT | Creative, Branding, Advertising & Digital Agency India",
-    template: "%s | AFTER THAT",
+    default: "AFTER THAT | Creative, Advertising & AI Video Production Agency — Kochi, Bangalore, Ahmedabad",
+    template: "%s",
   },
   description:
-    "AFTER THAT is an independent creative agency delivering branding, advertising, digital marketing, commercial film production and technology solutions for ambitious brands across India.",
+    "AFTER THAT ENTERTAINMENT LLP is an independent creative, advertising, branding, AI video commercials, and technology agency operating across Kochi, Bangalore, and Ahmedabad.",
   keywords: [
     "Creative agency in India",
     "Creative agency India",
@@ -82,23 +82,23 @@ export const metadata: Metadata = {
     "Bangalore",
     "Ahmedabad",
   ],
-  authors: [{ name: "AFTER THAT ENTERTAINMENT LLP", url: "https://www.afterthat.in" }],
+  authors: [{ name: "AFTER THAT ENTERTAINMENT LLP", url: "https://afterthat.in" }],
   creator: "AFTER THAT ENTERTAINMENT LLP",
   publisher: "AFTER THAT ENTERTAINMENT LLP",
   alternates: {
-    canonical: "https://www.afterthat.in",
+    canonical: "https://afterthat.in/",
   },
   openGraph: {
-    title: "AFTER THAT | Creative, Branding, Advertising & Digital Agency India",
+    title: "AFTER THAT | Creative, Advertising & AI Video Production Agency — Kochi, Bangalore, Ahmedabad",
     description:
-      "AFTER THAT is an independent creative agency delivering branding, advertising, digital marketing, film production and technology solutions for ambitious brands.",
-    url: "https://www.afterthat.in",
+      "AFTER THAT ENTERTAINMENT LLP is an independent creative, advertising, branding, AI video commercials, and technology agency operating across Kochi, Bangalore, and Ahmedabad.",
+    url: "https://afterthat.in/",
     siteName: "AFTER THAT ENTERTAINMENT",
     locale: "en_IN",
     type: "website",
     images: [
       {
-        url: "/portfolio/branding/dizzire/cover.webp",
+        url: "/og-image.png",
         width: 1200,
         height: 630,
         alt: "AFTER THAT ENTERTAINMENT LLP - Integrated Creative & Tech Agency",
@@ -107,10 +107,10 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "AFTER THAT | Creative, Branding, Advertising & Digital Agency India",
+    title: "AFTER THAT | Creative, Advertising & AI Video Production Agency — Kochi, Bangalore, Ahmedabad",
     description:
-      "Ideas. People. Brands. Beyond. Integrated creative, advertising, digital marketing and technology agency in India.",
-    images: ["/portfolio/branding/dizzire/cover.webp"],
+      "AFTER THAT ENTERTAINMENT LLP is an independent creative, advertising, branding, AI video commercials, and technology agency operating across Kochi, Bangalore, and Ahmedabad.",
+    images: ["/og-image.png"],
   },
   robots: {
     index: true,
@@ -133,12 +133,12 @@ export default function RootLayout({
   const organizationJsonLd = {
     "@context": "https://schema.org",
     "@type": "AdvertisingAgency",
-    "@id": "https://www.afterthat.in/#organization",
+    "@id": "https://afterthat.in/#organization",
     name: "AFTER THAT ENTERTAINMENT LLP",
     alternateName: ["AFTER THAT", "After That Entertainment"],
     legalName: "After That Entertainment LLP",
-    url: "https://www.afterthat.in",
-    logo: "https://www.afterthat.in/portfolio/branding/dizzire/cover.webp",
+    url: "https://afterthat.in",
+    logo: "https://afterthat.in/brand/afterthat-logo-white.png",
     description:
       "Independent integrated creative, advertising, digital marketing and technology agency bringing strategy, creativity, media production, marketing and bespoke software engineering together.",
     telephone: "+91-96561-66555",
@@ -170,12 +170,12 @@ export default function RootLayout({
   const websiteJsonLd = {
     "@context": "https://schema.org",
     "@type": "WebSite",
-    "@id": "https://www.afterthat.in/#website",
-    url: "https://www.afterthat.in",
+    "@id": "https://afterthat.in/#website",
+    url: "https://afterthat.in",
     name: "AFTER THAT ENTERTAINMENT",
     description: "Creative, Branding, Advertising, Digital Marketing & Technology Agency in India",
     publisher: {
-      "@id": "https://www.afterthat.in/#organization",
+      "@id": "https://afterthat.in/#organization",
     },
   };
 

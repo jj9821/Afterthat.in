@@ -12,13 +12,13 @@ export const metadata: Metadata = {
   description:
     "Explore AFTER THAT's integrated creative capabilities across brand strategy, commercial ad film production, performance digital marketing, web engineering, and PR across India.",
   alternates: {
-    canonical: "https://www.afterthat.in/services",
+    canonical: "https://afterthat.in/services",
   },
   openGraph: {
     title: "Agency Services | Branding, Advertising, Digital & Tech | AFTER THAT",
     description:
       "Explore AFTER THAT's integrated creative capabilities across brand strategy, commercial ad film production, performance digital marketing, web engineering, and PR across India.",
-    url: "https://www.afterthat.in/services",
+    url: "https://afterthat.in/services",
     siteName: "AFTER THAT ENTERTAINMENT",
     locale: "en_IN",
     type: "website",
@@ -51,13 +51,13 @@ export default function ServicesHubPage() {
         "@type": "ListItem",
         position: 1,
         name: "Home",
-        item: "https://www.afterthat.in",
+        item: "https://afterthat.in",
       },
       {
         "@type": "ListItem",
         position: 2,
         name: "Services",
-        item: "https://www.afterthat.in/services",
+        item: "https://afterthat.in/services",
       },
     ],
   };

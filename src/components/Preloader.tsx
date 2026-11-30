@@ -94,14 +94,14 @@ export default function Preloader({ onComplete }: PreloaderProps) {
             </div>
 
             <div className="overflow-hidden mt-2">
-              <motion.h1
+              <motion.p
                 initial={{ y: 120 }}
                 animate={{ y: 0 }}
                 transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
                 className="font-anton text-6xl sm:text-8xl md:text-9xl lg:text-[13vw] leading-[0.85] tracking-tight text-white uppercase"
               >
                 AFTER <span className="text-[#F20D18]">THAT</span>
-              </motion.h1>
+              </motion.p>
             </div>
 
             <div className="overflow-hidden mt-3">

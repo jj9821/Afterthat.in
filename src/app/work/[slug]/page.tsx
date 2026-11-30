@@ -25,7 +25,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     };
   }
 
-  const siteUrl = "https://www.afterthat.in";
+  const siteUrl = "https://afterthat.in";
   const canonicalUrl = `${siteUrl}/work/${project.slug}`;
 
   return {
@@ -86,7 +86,7 @@ export default async function ProjectPage({ params }: PageProps) {
     (p) => p.slug !== project.slug && (p.category === project.category || p.categoryLabel === project.categoryLabel)
   ).slice(0, 2);
 
-  const siteUrl = "https://www.afterthat.in";
+  const siteUrl = "https://afterthat.in";
   const canonicalUrl = `${siteUrl}/work/${project.slug}`;
 
   const creativeWorkJsonLd = {

@@ -124,6 +124,7 @@ export default function HorizontalGallery() {
   return (
     <section
       ref={containerRef}
+      id="behind-the-glass"
       aria-label="Behind the Glass Campaign Archive"
       className="relative w-full min-h-[580px] md:h-screen bg-[#060606] text-white overflow-x-auto md:overflow-hidden snap-x snap-mandatory md:snap-none no-scrollbar border-b border-white/10"
     >

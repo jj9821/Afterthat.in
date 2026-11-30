@@ -235,6 +235,9 @@ export default function ProjectModal({
                     loop
                     muted={isMuted}
                     playsInline
+                    preload="metadata"
+                    width={1920}
+                    height={1080}
                     poster={project.coverImage}
                     className="w-full h-full object-cover"
                   >

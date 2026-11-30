@@ -6,7 +6,7 @@ export const metadata: Metadata = {
   description:
     "A distinctive restaurant identity built around a circular flame emblem, contemporary typography and a vibrant visual system. Paris, France.",
   alternates: {
-    canonical: "https://www.afterthat.in/work/milli-flame-bistro-paris",
+    canonical: "https://afterthat.in/work/milli-flame-bistro-paris",
   },
 };
 

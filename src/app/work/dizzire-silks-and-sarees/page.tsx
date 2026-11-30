@@ -6,7 +6,7 @@ export const metadata: Metadata = {
   description:
     "A contemporary fashion identity inspired by the elegance of Indian silk, combining distinctive visual symbolism, editorial campaign imagery and retail applications. Based in Kothamangalam, Kerala.",
   alternates: {
-    canonical: "https://www.afterthat.in/work/dizzire-silk-and-sarees",
+    canonical: "https://afterthat.in/work/dizzire-silk-and-sarees",
   },
 };
 

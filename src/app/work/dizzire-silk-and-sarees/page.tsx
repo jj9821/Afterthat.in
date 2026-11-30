@@ -14,13 +14,13 @@ export const metadata: Metadata = {
     "Textile branding India",
   ],
   alternates: {
-    canonical: "https://www.afterthat.in/work/dizzire-silk-and-sarees",
+    canonical: "https://afterthat.in/work/dizzire-silk-and-sarees",
   },
   openGraph: {
     title: "DIZZIRE SILK AND SAREES — Case Study | AFTER THAT ENTERTAINMENT",
     description:
       "A refined and contemporary fashion identity rooted in Indian textile heritage, celebrating silk sarees, individuality, elegance and tradition. Located in Kothamangalam, Kerala.",
-    url: "https://www.afterthat.in/work/dizzire-silk-and-sarees",
+    url: "https://afterthat.in/work/dizzire-silk-and-sarees",
     siteName: "AFTER THAT ENTERTAINMENT",
     locale: "en_IN",
     images: [
@@ -46,16 +46,16 @@ export default function DizzirePage() {
   const creativeWorkJsonLd = {
     "@context": "https://schema.org",
     "@type": "CreativeWork",
-    "@id": "https://www.afterthat.in/work/dizzire-silk-and-sarees#work",
+    "@id": "https://afterthat.in/work/dizzire-silk-and-sarees#work",
     headline: "DIZZIRE SILK AND SAREES — Elegance Woven Into Every Thread",
     name: "Dizzire Silk and Sarees",
     description:
       "A contemporary luxury fashion identity inspired by the elegance of Indian silk, combining distinctive visual symbolism, editorial campaign imagery and retail applications.",
-    image: "https://www.afterthat.in/portfolio/dizzire/hero/dizzire-hero-campaign-saree.webp",
+    image: "https://afterthat.in/portfolio/dizzire/hero/dizzire-hero-campaign-saree.webp",
     creator: {
       "@type": "AdvertisingAgency",
       name: "AFTER THAT ENTERTAINMENT LLP",
-      url: "https://www.afterthat.in",
+      url: "https://afterthat.in",
     },
     locationCreated: {
       "@type": "Place",
@@ -73,19 +73,19 @@ export default function DizzirePage() {
         "@type": "ListItem",
         position: 1,
         name: "Home",
-        item: "https://www.afterthat.in",
+        item: "https://afterthat.in",
       },
       {
         "@type": "ListItem",
         position: 2,
         name: "Work",
-        item: "https://www.afterthat.in/work",
+        item: "https://afterthat.in/work",
       },
       {
         "@type": "ListItem",
         position: 3,
         name: "Dizzire Silk and Sarees",
-        item: "https://www.afterthat.in/work/dizzire-silk-and-sarees",
+        item: "https://afterthat.in/work/dizzire-silk-and-sarees",
       },
     ],
   };

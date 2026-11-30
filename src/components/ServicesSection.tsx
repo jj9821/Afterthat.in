@@ -88,6 +88,7 @@ export default function ServicesSection() {
                       : "bg-[#0D0D0D] border-white/15 hover:border-white/35"
                   }`}
                 >
+                  <span className="sr-only" aria-hidden="true">{service.description}</span>
                   {/* Accordion Header Trigger */}
                   <button
                     id={headerId}
