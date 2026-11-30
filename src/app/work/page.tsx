@@ -3,6 +3,7 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import CustomCursor from "@/components/CustomCursor";
 import AIAdFilmsSection from "@/components/AIAdFilmsSection";
+import CommercialShowreelArchive from "@/components/CommercialShowreelArchive";
 import CreativeArchiveSection from "@/components/CreativeArchiveSection";
 import PitchDecksSection from "@/components/PitchDecksSection";
 
@@ -118,6 +119,12 @@ export default function WorkHubPage() {
 
             <div className="flex flex-wrap items-center gap-2 font-mono text-xs">
               <a
+                href="#commercial-films"
+                className="px-3.5 py-1.5 bg-[#C8A96E] text-[#080808] font-bold hover:bg-[#F5F2EB] transition-colors border border-[#C8A96E] uppercase"
+              >
+                COMMERCIAL FILMS
+              </a>
+              <a
                 href="#ai-films"
                 className="px-3.5 py-1.5 bg-white/10 hover:bg-[#F20D18] text-white transition-colors border border-white/20 uppercase"
               >
@@ -139,6 +146,9 @@ export default function WorkHubPage() {
           </div>
         </div>
       </section>
+
+      {/* Commercial Films & Studio Showreel Archive */}
+      <CommercialShowreelArchive />
 
       {/* AI Ad Films Section */}
       <AIAdFilmsSection />

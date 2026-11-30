@@ -21,6 +21,8 @@ import { PROJECTS } from "@/data/projects";
 import { Project } from "@/types";
 
 // Code-split below-the-fold homepage sections for optimal initial bundle & Core Web Vitals
+const ShowreelSection = dynamic(() => import("@/components/ShowreelSection"));
+const ShowreelModal = dynamic(() => import("@/components/ShowreelModal"), { ssr: false });
 const HorizontalGallery = dynamic(() => import("@/components/HorizontalGallery"));
 const FeaturedFilmSection = dynamic(() => import("@/components/FeaturedFilmSection"));
 const AIAdFilmsSection = dynamic(() => import("@/components/AIAdFilmsSection"));
@@ -29,6 +31,8 @@ const ProjectModal = dynamic(() => import("@/components/ProjectModal"), { ssr: f
 export default function HomeClient() {
   const [loading, setLoading] = useState(true);
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
+  const [showreelOpen, setShowreelOpen] = useState(false);
+  const [showreelIndex, setShowreelIndex] = useState(0);
 
   useEffect(() => {
     if (typeof window !== "undefined") {
@@ -82,7 +86,21 @@ export default function HomeClient() {
         <Navbar />
 
         {/* Section 01: Hero Section */}
-        <Hero onOpenProject={handleOpenProjectById} />
+        <Hero
+          onOpenProject={handleOpenProjectById}
+          onOpenShowreel={() => {
+            setShowreelIndex(0);
+            setShowreelOpen(true);
+          }}
+        />
+
+        {/* Studio Showreel Deck (5 Commercial Films) */}
+        <ShowreelSection
+          onExpandTheater={(idx) => {
+            setShowreelIndex(idx);
+            setShowreelOpen(true);
+          }}
+        />
 
         {/* Section 02: Company Positioning & About */}
         <AboutSection />
@@ -119,6 +137,13 @@ export default function HomeClient() {
 
         {/* Maximalist Architectural Footer */}
         <Footer />
+
+        {/* Studio Showreel Theater Lightbox */}
+        <ShowreelModal
+          isOpen={showreelOpen}
+          initialIndex={showreelIndex}
+          onClose={() => setShowreelOpen(false)}
+        />
 
         {/* Case Study Project Modal */}
         <ProjectModal

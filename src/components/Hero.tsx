@@ -20,6 +20,7 @@ import ScrambleText from "@/components/motion/ScrambleText";
 
 interface HeroProps {
   onOpenProject?: (id: string) => void;
+  onOpenShowreel?: () => void;
 }
 
 interface CameraFeed {
@@ -116,7 +117,7 @@ function TimecodeDisplay() {
   );
 }
 
-export default function Hero({ onOpenProject: _onOpenProject }: HeroProps) {
+export default function Hero({ onOpenProject: _onOpenProject, onOpenShowreel }: HeroProps) {
   const containerRef = useRef<HTMLElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
   const [activeFeed, setActiveFeed] = useState<CameraFeed>(CAMERA_FEEDS[0]);
@@ -413,7 +414,14 @@ export default function Hero({ onOpenProject: _onOpenProject }: HeroProps) {
             <TiltCard
               intensity={12}
               glare={true}
-              onClick={() => setShowFullReelModal(true)}
+              onClick={() => {
+                sound.playClick();
+                if (onOpenShowreel) {
+                  onOpenShowreel();
+                } else {
+                  setShowFullReelModal(true);
+                }
+              }}
               dataCursor="PLAY"
               className="bg-[#101010]/95 backdrop-blur-md border border-white/20 p-4 sm:p-5 hover:border-[#F20D18] transition-colors duration-300 shadow-2xl cursor-pointer group"
             >

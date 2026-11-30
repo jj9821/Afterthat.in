@@ -24,6 +24,7 @@ const config: Config = {
         bebas: ["var(--font-bebas)", "sans-serif"],
         anton: ["var(--font-anton)", "sans-serif"],
         mono: ["var(--font-mono)", "monospace"],
+        playfair: ["var(--font-playfair)", "Georgia", "serif"],
       },
     },
   },

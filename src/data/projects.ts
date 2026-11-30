@@ -1,5 +1,6 @@
 import portfolioData from "./portfolio.json";
 import { PortfolioProject } from "@/types";
+export { SHOWREEL_FILMS, SHOWREEL_CATEGORIES, type ShowreelFilm } from "./showreel";
 
 export const PROJECTS: PortfolioProject[] = (portfolioData as PortfolioProject[]).map((p) => ({
   ...p,

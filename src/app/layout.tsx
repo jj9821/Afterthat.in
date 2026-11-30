@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Syne, Space_Grotesk, Bebas_Neue, Anton, JetBrains_Mono } from "next/font/google";
+import { Syne, Space_Grotesk, Bebas_Neue, Anton, JetBrains_Mono, Playfair_Display } from "next/font/google";
 import "./globals.css";
 
 const syne = Syne({
@@ -34,6 +34,14 @@ const jbMono = JetBrains_Mono({
   variable: "--font-mono",
   subsets: ["latin"],
   weight: ["400", "500", "700"],
+  display: "swap",
+});
+
+const playfair = Playfair_Display({
+  variable: "--font-playfair",
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  style: ["normal", "italic"],
   display: "swap",
 });
 
@@ -174,7 +182,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${syne.variable} ${spaceGrotesk.variable} ${bebasNeue.variable} ${anton.variable} ${jbMono.variable} dark`}
+      className={`${syne.variable} ${spaceGrotesk.variable} ${bebasNeue.variable} ${anton.variable} ${jbMono.variable} ${playfair.variable} dark`}
     >
       <head>
         <script
