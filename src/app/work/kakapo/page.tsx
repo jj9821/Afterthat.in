@@ -14,13 +14,13 @@ export const metadata: Metadata = {
     "Creative studio India",
   ],
   alternates: {
-    canonical: "https://afterthat.in/work/kakapo",
+    canonical: "https://www.afterthat.in/work/kakapo",
   },
   openGraph: {
     title: "KAKAPO — A Study in Creative Expression | AFTER THAT",
     description:
       "A collection of visual explorations for KAKAPO, bringing together distinctive logo concepts, typography, fashion imagery, colour, clothing applications and packaging.",
-    url: "https://afterthat.in/work/kakapo",
+    url: "https://www.afterthat.in/work/kakapo",
     siteName: "AFTER THAT ENTERTAINMENT",
     locale: "en_IN",
     images: [
@@ -46,16 +46,16 @@ export default function KakapoPage() {
   const creativeWorkJsonLd = {
     "@context": "https://schema.org",
     "@type": "CreativeWork",
-    "@id": "https://afterthat.in/work/kakapo#work",
+    "@id": "https://www.afterthat.in/work/kakapo#work",
     headline: "KAKAPO — A Study in Creative Expression",
     name: "KAKAPO",
     description:
       "A collection of visual explorations for KAKAPO, bringing together distinctive logo concepts, typography, fashion imagery, colour, clothing applications and packaging.",
-    image: "https://afterthat.in/portfolio/kakapo/hero-green-editorial.webp",
+    image: "https://www.afterthat.in/portfolio/kakapo/hero-green-editorial.webp",
     creator: {
       "@type": "AdvertisingAgency",
       name: "AFTER THAT ENTERTAINMENT LLP",
-      url: "https://afterthat.in",
+      url: "https://www.afterthat.in",
     },
     genre: "Fashion & Streetwear Brand Identity",
     inLanguage: "en",
@@ -69,19 +69,19 @@ export default function KakapoPage() {
         "@type": "ListItem",
         position: 1,
         name: "Home",
-        item: "https://afterthat.in",
+        item: "https://www.afterthat.in",
       },
       {
         "@type": "ListItem",
         position: 2,
         name: "Work",
-        item: "https://afterthat.in/work",
+        item: "https://www.afterthat.in/work",
       },
       {
         "@type": "ListItem",
         position: 3,
         name: "KAKAPO",
-        item: "https://afterthat.in/work/kakapo",
+        item: "https://www.afterthat.in/work/kakapo",
       },
     ],
   };

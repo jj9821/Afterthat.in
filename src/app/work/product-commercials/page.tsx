@@ -16,13 +16,13 @@ export const metadata: Metadata = {
     "AFTER THAT ENTERTAINMENT",
   ],
   alternates: {
-    canonical: "https://afterthat.in/work/product-commercials",
+    canonical: "https://www.afterthat.in/work/product-commercials",
   },
   openGraph: {
     title: "Product Commercials & Ad Film Showcase | AFTER THAT",
     description:
       "Product commercials, FMCG launch films, and high-impact digital advertising productions by AFTER THAT across India.",
-    url: "https://afterthat.in/work/product-commercials",
+    url: "https://www.afterthat.in/work/product-commercials",
     siteName: "AFTER THAT ENTERTAINMENT",
     locale: "en_IN",
     type: "website",
@@ -38,19 +38,19 @@ export default function ProductCommercialsPage() {
         "@type": "ListItem",
         position: 1,
         name: "Home",
-        item: "https://afterthat.in",
+        item: "https://www.afterthat.in",
       },
       {
         "@type": "ListItem",
         position: 2,
         name: "Work",
-        item: "https://afterthat.in/work",
+        item: "https://www.afterthat.in/work",
       },
       {
         "@type": "ListItem",
         position: 3,
         name: "Product Commercials",
-        item: "https://afterthat.in/work/product-commercials",
+        item: "https://www.afterthat.in/work/product-commercials",
       },
     ],
   };

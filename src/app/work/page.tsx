@@ -19,12 +19,12 @@ export const metadata: Metadata = {
     "AFTER THAT ENTERTAINMENT",
   ],
   alternates: {
-    canonical: "https://afterthat.in/work",
+    canonical: "https://www.afterthat.in/work",
   },
   openGraph: {
     title: "Work & Commercial Film Archive | AFTER THAT ENTERTAINMENT LLP",
     description: "Explore commercial TVCs, AI video ads, brand identities, and digital campaigns crafted by AFTER THAT for Milma, AU Small Finance Bank, Keralife, Turbolux Paints, Kakapo, and HappEats.",
-    url: "https://afterthat.in/work",
+    url: "https://www.afterthat.in/work",
     siteName: "AFTER THAT ENTERTAINMENT",
     locale: "en_IN",
     type: "website",
@@ -54,13 +54,13 @@ export default function WorkHubPage() {
         "@type": "ListItem",
         position: 1,
         name: "Home",
-        item: "https://afterthat.in",
+        item: "https://www.afterthat.in",
       },
       {
         "@type": "ListItem",
         position: 2,
         name: "Work",
-        item: "https://afterthat.in/work",
+        item: "https://www.afterthat.in/work",
       },
     ],
   };
@@ -68,15 +68,15 @@ export default function WorkHubPage() {
   const collectionJsonLd = {
     "@context": "https://schema.org",
     "@type": "CollectionPage",
-    "@id": "https://afterthat.in/work#collection",
+    "@id": "https://www.afterthat.in/work#collection",
     name: "AFTER THAT Creative Archive & Portfolio",
     description:
       "Comprehensive repository of commercial advertising films, brand design systems, and digital engineering case studies.",
-    url: "https://afterthat.in/work",
+    url: "https://www.afterthat.in/work",
     publisher: {
       "@type": "AdvertisingAgency",
       name: "AFTER THAT ENTERTAINMENT LLP",
-      url: "https://afterthat.in",
+      url: "https://www.afterthat.in",
     },
   };
 

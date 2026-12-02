@@ -5,12 +5,12 @@ export const metadata: Metadata = {
   title: "AFTER THAT | Creative, Advertising & AI Video Production Agency — Kochi, Bangalore, Ahmedabad",
   description: "AFTER THAT ENTERTAINMENT LLP is an independent creative, advertising, branding, AI video commercials, and technology agency operating across Kochi, Bangalore, and Ahmedabad.",
   alternates: {
-    canonical: "https://afterthat.in/",
+    canonical: "https://www.afterthat.in/",
   },
   openGraph: {
     title: "AFTER THAT | Creative, Advertising & AI Video Production Agency — Kochi, Bangalore, Ahmedabad",
     description: "AFTER THAT ENTERTAINMENT LLP is an independent creative, advertising, branding, AI video commercials, and technology agency operating across Kochi, Bangalore, and Ahmedabad.",
-    url: "https://afterthat.in/",
+    url: "https://www.afterthat.in/",
     siteName: "AFTER THAT ENTERTAINMENT",
     locale: "en_IN",
     type: "website",
@@ -32,7 +32,7 @@ export const metadata: Metadata = {
 };
 
 export default function HomePage() {
-  const base = "https://afterthat.in";
+  const base = "https://www.afterthat.in";
   const organizationId = `${base}/#organization`;
   const films = [
     ["vmet3X0mNnA", "Milma Onam Sadhya Director's Cut", "A director's cut commercial film for Milma, celebrating the Onam Sadhya tradition.", "PT51S"],
@@ -89,7 +89,7 @@ export default function HomePage() {
         "@type": "ListItem",
         position: 1,
         name: "Home",
-        item: "https://afterthat.in",
+        item: "https://www.afterthat.in",
       },
     ],
   };

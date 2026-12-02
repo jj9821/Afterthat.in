@@ -8,6 +8,12 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       {
+        source: "/:path*",
+        has: [{ type: "host", value: "afterthat.in" }],
+        destination: "https://www.afterthat.in/:path*",
+        permanent: true,
+      },
+      {
         source: "/work/dizzire",
         destination: "/work/dizzire-silk-and-sarees",
         permanent: true,

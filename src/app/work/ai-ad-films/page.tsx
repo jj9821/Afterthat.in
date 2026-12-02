@@ -16,13 +16,13 @@ export const metadata: Metadata = {
     "AFTER THAT ENTERTAINMENT",
   ],
   alternates: {
-    canonical: "https://afterthat.in/work/ai-ad-films",
+    canonical: "https://www.afterthat.in/work/ai-ad-films",
   },
   openGraph: {
     title: "AI Advertising Films & Commercial Cinema | AFTER THAT",
     description:
       "Explore AI-powered commercial advertising films, fashion spots, and cinematic storytelling produced by AFTER THAT ENTERTAINMENT across India.",
-    url: "https://afterthat.in/work/ai-ad-films",
+    url: "https://www.afterthat.in/work/ai-ad-films",
     siteName: "AFTER THAT ENTERTAINMENT",
     locale: "en_IN",
     type: "website",
@@ -38,19 +38,19 @@ export default function AIAdFilmsPage() {
         "@type": "ListItem",
         position: 1,
         name: "Home",
-        item: "https://afterthat.in",
+        item: "https://www.afterthat.in",
       },
       {
         "@type": "ListItem",
         position: 2,
         name: "Work",
-        item: "https://afterthat.in/work",
+        item: "https://www.afterthat.in/work",
       },
       {
         "@type": "ListItem",
         position: 3,
         name: "AI Ad Films",
-        item: "https://afterthat.in/work/ai-ad-films",
+        item: "https://www.afterthat.in/work/ai-ad-films",
       },
     ],
   };
