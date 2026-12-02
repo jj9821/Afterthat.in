@@ -4,8 +4,8 @@ import { useEffect, useCallback } from "react";
 import Image from "next/image";
 import { X, ChevronLeft, ChevronRight, FileText } from "lucide-react";
 import { PortfolioImage } from "@/types";
+import NativeDialog from "@/components/NativeDialog";
 import { sound } from "@/utils/sound";
-import { useScrollLock } from "@/utils/scrollLock";
 
 interface ImageViewerModalProps {
   images: PortfolioImage[];
@@ -24,9 +24,6 @@ export default function ImageViewerModal({
 }: ImageViewerModalProps) {
   const currentImage = images[currentIndex];
 
-  // Global scroll lock for image viewer overlay
-  useScrollLock(isOpen);
-
   const handleNext = useCallback(() => {
     sound.playClick();
     onNavigate((currentIndex + 1) % images.length);
@@ -37,14 +34,12 @@ export default function ImageViewerModal({
     onNavigate((currentIndex - 1 + images.length) % images.length);
   }, [currentIndex, images.length, onNavigate]);
 
-  // Keyboard navigation: Escape to close, Left/Right arrows to navigate
+  // Keyboard navigation: Left/Right arrows to navigate (Escape handled by native <dialog>)
   useEffect(() => {
     if (!isOpen) return;
 
     const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") {
-        onClose();
-      } else if (e.key === "ArrowRight") {
+      if (e.key === "ArrowRight") {
         handleNext();
       } else if (e.key === "ArrowLeft") {
         handlePrev();
@@ -55,25 +50,17 @@ export default function ImageViewerModal({
     return () => {
       window.removeEventListener("keydown", handleKeyDown);
     };
-  }, [isOpen, onClose, handleNext, handlePrev]);
-
-  if (!isOpen || !currentImage) return null;
+  }, [isOpen, handleNext, handlePrev]);
 
   return (
-    <div
-      role="dialog"
-      aria-modal="true"
-      aria-label="Full Screen Image Viewer"
-      className="modal-backdrop fixed inset-0 z-[2000] bg-black/95 backdrop-blur-2xl flex flex-col justify-between p-4 sm:p-6 md:p-8 animate-in fade-in duration-200 select-none overscroll-contain"
-      data-lenis-prevent="true"
-      onWheel={(e) => e.stopPropagation()}
-      onClick={(e) => {
-        if (e.target === e.currentTarget) {
-          sound.playClick();
-          onClose();
-        }
-      }}
+    <NativeDialog
+      open={isOpen && Boolean(currentImage)}
+      onClose={onClose}
+      ariaLabel="Full Screen Image Viewer"
+      className="bg-black/95 backdrop-blur-2xl flex flex-col justify-between p-4 sm:p-6 md:p-8 select-none"
     >
+      {isOpen && currentImage && (
+        <>
       {/* Top Header Bar */}
       <div className="flex items-center justify-between border-b border-white/10 pb-4 relative z-10 shrink-0">
         <div className="flex items-center gap-3">
@@ -92,6 +79,8 @@ export default function ImageViewerModal({
             USE ARROW KEYS OR ESC TO EXIT
           </span>
           <button
+            type="button"
+            autoFocus
             onClick={() => {
               sound.playClick();
               onClose();
@@ -160,6 +149,8 @@ export default function ImageViewerModal({
           </div>
         )}
       </div>
-    </div>
+        </>
+      )}
+    </NativeDialog>
   );
 }

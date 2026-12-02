@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { motion, useMotionValue, useSpring, useTransform, AnimatePresence } from "framer-motion";
+import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
 import {
   ArrowDownRight,
   ArrowRight,
@@ -13,7 +13,7 @@ import {
 } from "lucide-react";
 import { sound } from "@/utils/sound";
 import { COMPANY_INFO } from "@/data/company";
-import { useScrollLock } from "@/utils/scrollLock";
+import NativeDialog from "@/components/NativeDialog";
 import TiltCard from "@/components/motion/TiltCard";
 import ScrambleText from "@/components/motion/ScrambleText";
 
@@ -123,9 +123,6 @@ export default function Hero({ onOpenProject: _onOpenProject, onOpenShowreel }: 
   const [showFullReelModal, setShowFullReelModal] = useState(false);
   const [viewfinderActive, setViewfinderActive] = useState(true);
   const [isAutoPlaying, setIsAutoPlaying] = useState(true);
-
-  // Global scroll lock when full reel modal is open
-  useScrollLock(showFullReelModal);
 
   // 5-second automatic capability showcase sequence
   useEffect(() => {
@@ -566,22 +563,14 @@ export default function Hero({ onOpenProject: _onOpenProject, onOpenShowreel }: 
       </div>
 
       {/* 6. FULLSCREEN CINEMATIC SHOWREEL MODAL */}
-      <AnimatePresence>
+      <NativeDialog
+        open={showFullReelModal}
+        onClose={() => setShowFullReelModal(false)}
+        ariaLabel="AFTER THAT ENTERTAINMENT Master Reel"
+        className="bg-black/95 backdrop-blur-2xl flex flex-col justify-between p-4 sm:p-8"
+      >
         {showFullReelModal && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            className="modal-backdrop fixed inset-0 z-[99999] bg-black/95 backdrop-blur-2xl flex flex-col justify-between p-4 sm:p-8 overscroll-contain"
-            data-lenis-prevent="true"
-            onWheel={(e) => e.stopPropagation()}
-            onClick={(e) => {
-              if (e.target === e.currentTarget) {
-                sound.playClick();
-                setShowFullReelModal(false);
-              }
-            }}
-          >
+          <>
             {/* Modal Header */}
             <div className="flex items-center justify-between border-b border-white/20 pb-4 shrink-0">
               <div className="flex items-center gap-3">
@@ -593,6 +582,9 @@ export default function Hero({ onOpenProject: _onOpenProject, onOpenShowreel }: 
                 </span>
               </div>
               <button
+                type="button"
+                autoFocus
+                aria-label="Close master reel"
                 onClick={() => {
                   sound.playClick();
                   setShowFullReelModal(false);
@@ -627,9 +619,9 @@ export default function Hero({ onOpenProject: _onOpenProject, onOpenShowreel }: 
               <span>AFTER THAT ENTERTAINMENT LLP • KOCHI | BANGALORE | AHMEDABAD</span>
               <span className="text-[#F20D18] font-bold">IDEAS. PEOPLE. BRANDS. BEYOND.</span>
             </div>
-          </motion.div>
+          </>
         )}
-      </AnimatePresence>
+      </NativeDialog>
     </section>
   );
 }

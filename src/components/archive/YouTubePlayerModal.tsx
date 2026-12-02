@@ -1,10 +1,8 @@
 "use client";
 
-import { useEffect } from "react";
-import { motion, AnimatePresence } from "framer-motion";
 import { X, ExternalLink } from "lucide-react";
+import NativeDialog from "@/components/NativeDialog";
 import { sound } from "@/utils/sound";
-import { useScrollLock } from "@/utils/scrollLock";
 
 interface YouTubePlayerModalProps {
   isOpen: boolean;
@@ -25,45 +23,18 @@ export default function YouTubePlayerModal({
   client,
   duration = "01:59",
 }: YouTubePlayerModalProps) {
-  // Lock background scroll when modal is active
-  useScrollLock(isOpen);
-
-  // Close on Escape key press
-  useEffect(() => {
-    if (!isOpen) return;
-
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") {
-        sound.playClick();
-        onClose();
-      }
-    };
-
-    window.addEventListener("keydown", handleKeyDown);
-    return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [isOpen, onClose]);
-
   const embedUrl = `https://www.youtube-nocookie.com/embed/${videoId}?autoplay=1&rel=0&modestbranding=1&playsinline=1`;
   const youtubeUrl = `https://www.youtube.com/watch?v=${videoId}`;
 
   return (
-    <AnimatePresence>
+    <NativeDialog
+      open={isOpen}
+      onClose={onClose}
+      ariaLabel={title}
+      className="bg-black/95 backdrop-blur-2xl flex flex-col justify-between p-3 sm:p-6 md:p-8 overflow-y-auto modal-content-scroll"
+    >
       {isOpen && (
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
-          transition={{ duration: 0.25 }}
-          className="modal-backdrop fixed inset-0 z-[99999] bg-black/95 backdrop-blur-2xl flex flex-col justify-between p-3 sm:p-6 md:p-8 overscroll-contain overflow-y-auto modal-content-scroll"
-          data-lenis-prevent="true"
-          onWheel={(e) => e.stopPropagation()}
-          onClick={(e) => {
-            if (e.target === e.currentTarget) {
-              sound.playClick();
-              onClose();
-            }
-          }}
-        >
+        <>
           {/* Header Bar */}
           <div className="max-w-6xl mx-auto w-full flex items-center justify-between border-b border-white/15 pb-4 shrink-0 gap-4">
             <div className="flex items-center gap-3 overflow-hidden">
@@ -98,6 +69,8 @@ export default function YouTubePlayerModal({
 
               {/* Close Button */}
               <button
+                type="button"
+                autoFocus
                 onClick={() => {
                   sound.playClick();
                   onClose();
@@ -147,8 +120,8 @@ export default function YouTubePlayerModal({
               </a>
             </div>
           </div>
-        </motion.div>
+        </>
       )}
-    </AnimatePresence>
+    </NativeDialog>
   );
 }

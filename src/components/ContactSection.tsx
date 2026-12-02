@@ -233,10 +233,30 @@ export default function ContactSection() {
               </p>
             </div>
 
-            <form onSubmit={handleSubmit} className="space-y-6">
+            <form
+              onSubmit={handleSubmit}
+              onBlurCapture={(e) => {
+                const el = e.target;
+                if (!(el instanceof HTMLInputElement || el instanceof HTMLTextAreaElement) || !el.required) return;
+                const invalid = el.matches(":user-invalid") || (!el.validity.valid && el.value.length > 0);
+                el.setAttribute("aria-invalid", invalid ? "true" : "false");
+                const errorId = el.dataset.error;
+                if (errorId) {
+                  if (invalid) el.setAttribute("aria-describedby", errorId);
+                  else el.removeAttribute("aria-describedby");
+                }
+              }}
+              onInvalidCapture={(e) => {
+                const el = e.target;
+                if (!(el instanceof HTMLInputElement || el instanceof HTMLTextAreaElement)) return;
+                el.setAttribute("aria-invalid", "true");
+                if (el.dataset.error) el.setAttribute("aria-describedby", el.dataset.error);
+              }}
+              className="space-y-6"
+            >
               {/* Row 1: Name & Company */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-                <div className="space-y-2">
+                <div className="mwg-field space-y-2">
                   <label htmlFor="contact-name" className="font-mono text-xs uppercase tracking-wider text-white/80 block">
                     YOUR NAME *
                   </label>
@@ -244,12 +264,18 @@ export default function ContactSection() {
                     id="contact-name"
                     name="name"
                     type="text"
+                    autoComplete="name"
                     required
+                    aria-invalid="false"
+                    data-error="contact-name-error"
                     placeholder="e.g. Rahul Menon"
                     value={formData.name}
                     onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                     className="w-full bg-black/60 border border-white/20 px-4 py-3 text-white font-space text-sm placeholder-white/30 focus:outline-none focus:border-[#F20D18] transition-colors"
                   />
+                  <p id="contact-name-error" className="mwg-error-msg font-mono text-[11px] text-[#ff4d56]">
+                    Please enter your name.
+                  </p>
                 </div>
 
                 <div className="space-y-2">
@@ -260,6 +286,7 @@ export default function ContactSection() {
                     id="contact-company"
                     name="company"
                     type="text"
+                    autoComplete="organization"
                     placeholder="e.g. Apex Consumer Brands"
                     value={formData.company}
                     onChange={(e) => setFormData({ ...formData, company: e.target.value })}
@@ -270,7 +297,7 @@ export default function ContactSection() {
 
               {/* Row 2: Email & Phone */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-                <div className="space-y-2">
+                <div className="mwg-field space-y-2">
                   <label htmlFor="contact-email" className="font-mono text-xs uppercase tracking-wider text-white/80 block">
                     BUSINESS EMAIL *
                   </label>
@@ -278,12 +305,18 @@ export default function ContactSection() {
                     id="contact-email"
                     name="email"
                     type="email"
+                    autoComplete="email"
                     required
+                    aria-invalid="false"
+                    data-error="contact-email-error"
                     placeholder="rahul@company.com"
                     value={formData.email}
                     onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                     className="w-full bg-black/60 border border-white/20 px-4 py-3 text-white font-space text-sm placeholder-white/30 focus:outline-none focus:border-[#F20D18] transition-colors"
                   />
+                  <p id="contact-email-error" className="mwg-error-msg font-mono text-[11px] text-[#ff4d56]">
+                    Enter a valid email address (e.g. name@company.com).
+                  </p>
                 </div>
 
                 <div className="space-y-2">
@@ -294,6 +327,7 @@ export default function ContactSection() {
                     id="contact-phone"
                     name="phone"
                     type="tel"
+                    autoComplete="tel"
                     placeholder="+91 98765 43210"
                     value={formData.phone}
                     onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
@@ -312,7 +346,7 @@ export default function ContactSection() {
                   name="service"
                   value={formData.service}
                   onChange={(e) => setFormData({ ...formData, service: e.target.value })}
-                  className="w-full bg-black/60 border border-white/20 px-4 py-3 text-white font-space text-sm focus:outline-none focus:border-[#F20D18] transition-colors"
+                  className="mwg-select w-full bg-black/60 border border-white/20 px-4 py-3 text-white font-space text-sm focus:outline-none focus:border-[#F20D18] transition-colors"
                 >
                   {SERVICE_OPTIONS.map((opt) => (
                     <option key={opt} value={opt} className="bg-[#121212] text-white">
@@ -333,7 +367,7 @@ export default function ContactSection() {
                     name="budget"
                     value={formData.budget}
                     onChange={(e) => setFormData({ ...formData, budget: e.target.value })}
-                    className="w-full bg-black/60 border border-white/20 px-4 py-3 text-white font-space text-sm focus:outline-none focus:border-[#F20D18] transition-colors"
+                    className="mwg-select w-full bg-black/60 border border-white/20 px-4 py-3 text-white font-space text-sm focus:outline-none focus:border-[#F20D18] transition-colors"
                   >
                     {BUDGET_OPTIONS.map((b) => (
                       <option key={b} value={b} className="bg-[#121212] text-white">
@@ -352,7 +386,7 @@ export default function ContactSection() {
                     name="timeline"
                     value={formData.timeline}
                     onChange={(e) => setFormData({ ...formData, timeline: e.target.value })}
-                    className="w-full bg-black/60 border border-white/20 px-4 py-3 text-white font-space text-sm focus:outline-none focus:border-[#F20D18] transition-colors"
+                    className="mwg-select w-full bg-black/60 border border-white/20 px-4 py-3 text-white font-space text-sm focus:outline-none focus:border-[#F20D18] transition-colors"
                   >
                     {TIMELINE_OPTIONS.map((t) => (
                       <option key={t} value={t} className="bg-[#121212] text-white">
@@ -376,7 +410,7 @@ export default function ContactSection() {
                     onChange={(e) =>
                       setFormData({ ...formData, preferredContactMethod: e.target.value })
                     }
-                    className="w-full bg-black/60 border border-white/20 px-4 py-3 text-white font-space text-sm focus:outline-none focus:border-[#F20D18] transition-colors"
+                    className="mwg-select w-full bg-black/60 border border-white/20 px-4 py-3 text-white font-space text-sm focus:outline-none focus:border-[#F20D18] transition-colors"
                   >
                     {CONTACT_METHODS.map((m) => (
                       <option key={m} value={m} className="bg-[#121212] text-white">
@@ -395,7 +429,7 @@ export default function ContactSection() {
                     name="preferredHub"
                     value={formData.preferredHub}
                     onChange={(e) => setFormData({ ...formData, preferredHub: e.target.value })}
-                    className="w-full bg-black/60 border border-white/20 px-4 py-3 text-white font-space text-sm focus:outline-none focus:border-[#F20D18] transition-colors"
+                    className="mwg-select w-full bg-black/60 border border-white/20 px-4 py-3 text-white font-space text-sm focus:outline-none focus:border-[#F20D18] transition-colors"
                   >
                     {HUB_OPTIONS.map((h) => (
                       <option key={h} value={h} className="bg-[#121212] text-white">
@@ -407,7 +441,7 @@ export default function ContactSection() {
               </div>
 
               {/* Row 6: Project Scope & Objectives */}
-              <div className="space-y-2">
+              <div className="mwg-field space-y-2">
                 <label htmlFor="contact-description" className="font-mono text-xs uppercase tracking-wider text-white/80 block">
                   PROJECT DESCRIPTION & STRATEGIC OBJECTIVES *
                 </label>
@@ -415,12 +449,17 @@ export default function ContactSection() {
                   id="contact-description"
                   name="description"
                   required
+                  aria-invalid="false"
+                  data-error="contact-description-error"
                   rows={4}
                   placeholder="Tell us about your brand, current challenges, desired deliverables, target timeline, or creative ambition..."
                   value={formData.description}
                   onChange={(e) => setFormData({ ...formData, description: e.target.value })}
                   className="w-full bg-black/60 border border-white/20 px-4 py-3 text-white font-space text-sm placeholder-white/30 focus:outline-none focus:border-[#F20D18] transition-colors resize-none"
                 />
+                <p id="contact-description-error" className="mwg-error-msg font-mono text-[11px] text-[#ff4d56]">
+                  Please describe your project scope and objectives.
+                </p>
               </div>
 
               {/* Feedback messages */}
