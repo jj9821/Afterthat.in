@@ -2,10 +2,10 @@
 
 import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
-import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
+import { useReducedMotion } from "framer-motion";
 import { X, ChevronLeft, ChevronRight, ArrowUpRight, Film } from "lucide-react";
 import { SHOWREEL_FILMS, getYoutubeEmbedUrl, type ShowreelFilm } from "@/data/showreel";
-import { useScrollLock } from "@/utils/scrollLock";
+import NativeDialog from "@/components/NativeDialog";
 import { sound } from "@/utils/sound";
 
 interface ShowreelModalProps {
@@ -26,8 +26,6 @@ export default function ShowreelModal({
   const [activeIndex, setActiveIndex] = useState(initialIndex);
   const closeBtnRef = useRef<HTMLButtonElement>(null);
 
-  useScrollLock(isOpen);
-
   const prevIsOpenRef = useRef(false);
   useEffect(() => {
     if (isOpen && !prevIsOpenRef.current) {
@@ -40,15 +38,8 @@ export default function ShowreelModal({
   useEffect(() => {
     if (!isOpen) return;
 
-    const rafId = requestAnimationFrame(() => {
-      closeBtnRef.current?.focus();
-    });
-
     const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") {
-        sound.playClick();
-        onClose();
-      } else if (e.key === "ArrowRight") {
+      if (e.key === "ArrowRight") {
         sound.playClick();
         setActiveIndex((prev) => (prev + 1) % films.length);
       } else if (e.key === "ArrowLeft") {
@@ -59,10 +50,9 @@ export default function ShowreelModal({
 
     window.addEventListener("keydown", handleKeyDown);
     return () => {
-      cancelAnimationFrame(rafId);
       window.removeEventListener("keydown", handleKeyDown);
     };
-  }, [isOpen, films.length, onClose]);
+  }, [isOpen, films.length]);
 
   const activeFilm = films[activeIndex] || films[0];
   if (!activeFilm) return null;
@@ -89,26 +79,14 @@ export default function ShowreelModal({
   };
 
   return (
-    <AnimatePresence>
+    <NativeDialog
+      open={isOpen}
+      onClose={onClose}
+      ariaLabel={`Studio Showreel Theater — ${activeFilm.title}`}
+      className="bg-[#050505]/98 backdrop-blur-xl flex flex-col justify-between p-4 sm:p-6 md:p-10 overflow-y-auto"
+    >
       {isOpen && (
-        <motion.div
-          role="dialog"
-          aria-modal="true"
-          aria-label={`Studio Showreel Theater — ${activeFilm.title}`}
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
-          transition={{ duration: prefersReducedMotion ? 0.01 : 0.25 }}
-          className="modal-backdrop fixed inset-0 z-[99999] bg-[#050505]/98 backdrop-blur-xl flex flex-col justify-between p-4 sm:p-6 md:p-10 overscroll-contain overflow-y-auto"
-          data-lenis-prevent="true"
-          onWheel={(e) => e.stopPropagation()}
-          onClick={(e) => {
-            if (e.target === e.currentTarget) {
-              sound.playClick();
-              onClose();
-            }
-          }}
-        >
+        <>
           {/* Top Theater Bar */}
           <div className="max-w-6xl w-full mx-auto flex items-center justify-between gap-4 border-b border-white/[0.08] pb-4 shrink-0">
             <div className="flex items-center gap-3 min-w-0">
@@ -145,6 +123,7 @@ export default function ShowreelModal({
               <button
                 ref={closeBtnRef}
                 type="button"
+                autoFocus
                 onClick={() => {
                   sound.playClick();
                   onClose();
@@ -225,8 +204,8 @@ export default function ShowreelModal({
               <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
             </button>
           </div>
-        </motion.div>
+        </>
       )}
-    </AnimatePresence>
+    </NativeDialog>
   );
 }

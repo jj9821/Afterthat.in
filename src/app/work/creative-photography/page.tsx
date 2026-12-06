@@ -15,13 +15,13 @@ export const metadata: Metadata = {
     "AFTER THAT ENTERTAINMENT",
   ],
   alternates: {
-    canonical: "https://afterthat.in/work/creative-photography",
+    canonical: "https://www.afterthat.in/work/creative-photography",
   },
   openGraph: {
     title: "Creative Photography & Editorial Visuals | AFTER THAT",
     description:
       "Editorial lookbooks, luxury fashion photography, commercial product styling, and visual artwork by AFTER THAT.",
-    url: "https://afterthat.in/work/creative-photography",
+    url: "https://www.afterthat.in/work/creative-photography",
     siteName: "AFTER THAT ENTERTAINMENT",
     locale: "en_IN",
     type: "website",
@@ -37,19 +37,19 @@ export default function CreativePhotographyPage() {
         "@type": "ListItem",
         position: 1,
         name: "Home",
-        item: "https://afterthat.in",
+        item: "https://www.afterthat.in",
       },
       {
         "@type": "ListItem",
         position: 2,
         name: "Work",
-        item: "https://afterthat.in/work",
+        item: "https://www.afterthat.in/work",
       },
       {
         "@type": "ListItem",
         position: 3,
         name: "Creative Photography",
-        item: "https://afterthat.in/work/creative-photography",
+        item: "https://www.afterthat.in/work/creative-photography",
       },
     ],
   };

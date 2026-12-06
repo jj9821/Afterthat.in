@@ -53,7 +53,7 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://afterthat.in"),
+  metadataBase: new URL("https://www.afterthat.in"),
   title: {
     default: "AFTER THAT | Creative, Advertising & AI Video Production Agency — Kochi, Bangalore, Ahmedabad",
     template: "%s",
@@ -82,17 +82,17 @@ export const metadata: Metadata = {
     "Bangalore",
     "Ahmedabad",
   ],
-  authors: [{ name: "AFTER THAT ENTERTAINMENT LLP", url: "https://afterthat.in" }],
+  authors: [{ name: "AFTER THAT ENTERTAINMENT LLP", url: "https://www.afterthat.in" }],
   creator: "AFTER THAT ENTERTAINMENT LLP",
   publisher: "AFTER THAT ENTERTAINMENT LLP",
   alternates: {
-    canonical: "https://afterthat.in/",
+    canonical: "https://www.afterthat.in/",
   },
   openGraph: {
     title: "AFTER THAT | Creative, Advertising & AI Video Production Agency — Kochi, Bangalore, Ahmedabad",
     description:
       "AFTER THAT ENTERTAINMENT LLP is an independent creative, advertising, branding, AI video commercials, and technology agency operating across Kochi, Bangalore, and Ahmedabad.",
-    url: "https://afterthat.in/",
+    url: "https://www.afterthat.in/",
     siteName: "AFTER THAT ENTERTAINMENT",
     locale: "en_IN",
     type: "website",
@@ -133,12 +133,12 @@ export default function RootLayout({
   const organizationJsonLd = {
     "@context": "https://schema.org",
     "@type": "AdvertisingAgency",
-    "@id": "https://afterthat.in/#organization",
+    "@id": "https://www.afterthat.in/#organization",
     name: "AFTER THAT ENTERTAINMENT LLP",
     alternateName: ["AFTER THAT", "After That Entertainment"],
     legalName: "After That Entertainment LLP",
-    url: "https://afterthat.in",
-    logo: "https://afterthat.in/brand/afterthat-logo-white.png",
+    url: "https://www.afterthat.in",
+    logo: "https://www.afterthat.in/brand/afterthat-logo-white.png",
     description:
       "Independent integrated creative, advertising, digital marketing and technology agency bringing strategy, creativity, media production, marketing and bespoke software engineering together.",
     telephone: "+91-96561-66555",
@@ -170,12 +170,12 @@ export default function RootLayout({
   const websiteJsonLd = {
     "@context": "https://schema.org",
     "@type": "WebSite",
-    "@id": "https://afterthat.in/#website",
-    url: "https://afterthat.in",
+    "@id": "https://www.afterthat.in/#website",
+    url: "https://www.afterthat.in",
     name: "AFTER THAT ENTERTAINMENT",
     description: "Creative, Branding, Advertising, Digital Marketing & Technology Agency in India",
     publisher: {
-      "@id": "https://afterthat.in/#organization",
+      "@id": "https://www.afterthat.in/#organization",
     },
   };
 

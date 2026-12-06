@@ -178,7 +178,7 @@ export const COMPANY_INFO = {
     whatsappLink: "https://wa.me/919656166555?text=Hi%20After%20That%20team,%20I%20would%20like%20to%20discuss%20a%20project.",
     instagram: "https://www.instagram.com/afterthat.in/",
     instagramHandle: "@afterthat.in",
-    website: "https://afterthat.in",
+    website: "https://www.afterthat.in",
     websiteDisplay: "www.afterthat.in",
   },
   stats: [

@@ -25,7 +25,7 @@ export async function generateMetadata({ params }: ServicePageProps): Promise<Me
     };
   }
 
-  const canonicalUrl = `https://afterthat.in/services/${service.slug}`;
+  const canonicalUrl = `https://www.afterthat.in/services/${service.slug}`;
 
   return {
     title: service.metaTitle,
@@ -71,15 +71,15 @@ export default async function ServicePage({ params }: ServicePageProps) {
   const serviceJsonLd = {
     "@context": "https://schema.org",
     "@type": "Service",
-    "@id": `https://afterthat.in/services/${service.slug}#service`,
+    "@id": `https://www.afterthat.in/services/${service.slug}#service`,
     name: service.title,
     serviceType: service.primaryKeyword,
     description: service.metaDescription,
     provider: {
       "@type": "AdvertisingAgency",
-      "@id": "https://afterthat.in/#organization",
+      "@id": "https://www.afterthat.in/#organization",
       name: "AFTER THAT ENTERTAINMENT LLP",
-      url: "https://afterthat.in",
+      url: "https://www.afterthat.in",
     },
     areaServed: {
       "@type": "Country",
@@ -111,19 +111,19 @@ export default async function ServicePage({ params }: ServicePageProps) {
         "@type": "ListItem",
         position: 1,
         name: "Home",
-        item: "https://afterthat.in",
+        item: "https://www.afterthat.in",
       },
       {
         "@type": "ListItem",
         position: 2,
         name: "Services",
-        item: "https://afterthat.in/services",
+        item: "https://www.afterthat.in/services",
       },
       {
         "@type": "ListItem",
         position: 3,
         name: service.shortTitle,
-        item: `https://afterthat.in/services/${service.slug}`,
+        item: `https://www.afterthat.in/services/${service.slug}`,
       },
     ],
   };
